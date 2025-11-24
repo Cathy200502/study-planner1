@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weekly Planner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      padding: 20px;
+      background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        max-height: fit-content;
+       margin: 0;
+      background: url("https://img.freepik.com/premium-photo/online-learning-design-concept-top-view-student-table-with-tablet-headphone-stationeries-blue-table-background_315337-5800.jpg");
+    }
+
+    .planner-box {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+     
+
+    h2 {
+      text-align: center;
+      color: #444;
+    }
+
+    select, input[type="text"], button {
+      padding: 10px;
+      margin-top: 10px;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="planner-box" id="plannerSection">
+    <h2>Weekly Study Planner</h2>
+
+    <form onsubmit="addTask(event)">
+      <select id="day" required>
+        <option value="">Select Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+
+      <input type="text" id="task" required placeholder="Enter task..." />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div id="taskListContainer"></div>
+  </div>
+
+  <script>
+    function addTask(event) {
+      event.preventDefault();
+      const day = document.getElementById("day").value;
+      const task = document.getElementById("task").value;
+      if (!day || !task) return;
+
+      const tasks = JSON.parse(localStorage.getItem("weeklyTasks") || "{}");
+      if (!tasks[day]) tasks[day] = [];
+      tasks[day].push({ text: task, completed: false });
+      localStorage.setItem("weeklyTasks", JSON.stringify(tasks));
+
+      document.getElementById("task").value = "";
+      loadTasks();
+    }
+
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("weeklyTasks") || "{}");
+      const container = document.getElementById("taskListContainer");
+      container.innerHTML = "";
+
+      for (let day of Object.keys(tasks)) {
+        const dayHeader = document.createElement("h3");
+        dayHeader.textContent = day;
+        container.appendChild(dayHeader);
+
+        const ul = document.createElement("ul");
+        tasks[day].forEach((task, index) => {
+          const li = document.createElement("li");
+          li.className = task.completed ? "completed" : "";
+          li.innerHTML = `
+            <input type="checkbox" ${task.completed ? "checked" : ""} onchange="toggleTask('${day}', ${index})" />
+            ${task.text}
+          `;
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+      }
+    }
+
+    function toggleTask(day, index) {
+      const tasks = JSON.parse(localStorage.getItem("weeklyTasks"));
+      tasks[day][index].completed = !tasks[day][index].completed;
+      localStorage.setItem("weeklyTasks", JSON.stringify(tasks));
+      loadTasks();
+    }
+
+    // Initial load
+    loadTasks();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Planner</title>
+    <style>
+        body {
+            background: linear-gradient(to right, rgba(230, 173, 215, 0.5), rgba(204, 173, 230, 0.536)),
+                        url("https://i2.wp.com/alizswonderland.com/wp-content/uploads/2018/09/to-do-list-calendar-Leadpage-Crush-goals-with-my-to-do-list-and-calendar-download-free-printables-AlizsWonderland.jpg?fit=2000%2C1125&ssl=1");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .button-container {
+            background-color: rgb(201, 164, 235);
+            padding: 20px;
+            border-radius: 10px;
+            height: 150px;
+            width: 250px;
+        }
+
+        input[type="button"] {
+            background-color: pink;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            height: 50px;
+            width: 250px;
+            font-size: 16px;
+            cursor: pointer;
+            flex-direction: column ;
+        }
+
+        input[type="button"]:hover {
+            background-color: #f8c3ec;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <input type="button" value="Weekly Planner" onclick=window.location.href="weekly.html" ><br>
+        <br><input type="button" value="Monthly Planner" onclick=window.location.href="monthly.html">
+    </div>
+</body>
+</html>

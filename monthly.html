@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Monthly Planner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://i2.wp.com/alizswonderland.com/wp-content/uploads/2018/09/to-do-list-calendar-Leadpage-Crush-goals-with-my-to-do-list-and-calendar-download-free-printables-AlizsWonderland.jpg?fit=2000%2C1125&ssl=1");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .planner-box {
+      max-width: 600px;
+      width: 100%;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #444;
+    }
+
+    select, input[type="text"], button {
+      padding: 10px;
+      margin-top: 10px;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="planner-box" id="plannerSection">
+    <h2>Monthly Study Planner</h2>
+
+    <form onsubmit="addTask(event)">
+      <select id="month" required>
+        <option value="">Select Month</option>
+        <option>January</option>
+        <option>February</option>
+        <option>March</option>
+        <option>April</option>
+        <option>May</option>
+        <option>June</option>
+        <option>July</option>
+        <option>August</option>
+        <option>September</option>
+        <option>October</option>
+        <option>November</option>
+        <option>December</option>
+      </select>
+
+      <select id="date" required>
+        <option value="">Select Date</option>
+        <!-- Generate 1–31 -->
+        <script>
+          for (let i = 1; i <= 31; i++) {
+            document.write(`<option>${i}</option>`);
+          }
+        </script>
+      </select>
+
+      <input type="text" id="task" required placeholder="Enter task..." />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div id="taskListContainer"></div>
+  </div>
+
+  <script>
+    function addTask(event) {
+      event.preventDefault();
+      const month = document.getElementById("month").value;
+      const date = document.getElementById("date").value;
+      const task = document.getElementById("task").value;
+      if (!month || !date || !task) return;
+
+      const key = `${month}-${date}`;
+      const tasks = JSON.parse(localStorage.getItem("monthlyTasks") || "{}");
+      if (!tasks[key]) tasks[key] = [];
+      tasks[key].push({ text: task, completed: false });
+      localStorage.setItem("monthlyTasks", JSON.stringify(tasks));
+
+      document.getElementById("task").value = "";
+      loadTasks();
+    }
+
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("monthlyTasks") || "{}");
+      const container = document.getElementById("taskListContainer");
+      container.innerHTML = "";
+
+      for (let key of Object.keys(tasks)) {
+        const header = document.createElement("h3");
+        header.textContent = key;
+        container.appendChild(header);
+
+        const ul = document.createElement("ul");
+        tasks[key].forEach((task, index) => {
+          const li = document.createElement("li");
+          li.className = task.completed ? "completed" : "";
+          li.innerHTML = `
+            <input type="checkbox" ${task.completed ? "checked" : ""} 
+              onchange="toggleTask('${key}', ${index})" /> ${task.text}
+          `;
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+      }
+    }
+
+    function toggleTask(key, index) {
+      const tasks = JSON.parse(localStorage.getItem("monthlyTasks"));
+      tasks[key][index].completed = !tasks[key][index].completed;
+      localStorage.setItem("monthlyTasks", JSON.stringify(tasks));
+      loadTasks();
+    }
+
+    // Initial load
+    loadTasks();
+  </script>
+
+</body>
+</html>
